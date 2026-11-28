@@ -10,6 +10,7 @@ The implementations are organized by topic, making it easier to explore differen
 |---|---|---|---|
 | Constraint Satisfaction | Map Coloring | Recursive Backtracking | Implemented |
 | Game Playing Search | Adversarial Game Tree | Minimax, Alpha-Beta Pruning | Implemented |
+| Knowledge Representation | Smart Home Security Agent | Forward Chaining (Propositional Logic) | Implemented |
 
 ## Repository Contents
 
@@ -44,37 +45,54 @@ Adversarial search algorithms used in two-player, zero-sum games. The implementa
 
 **Practical Report:** [`Game Playing Search Report`](reports/game_playing_search_report.pdf)
 
+### 3. Knowledge Representation & Reasoning
+
+**Smart Home Security — Forward Chaining Agent**
+
+A propositional logic agent that infers security states from sensor percepts and evaluates queries using three-valued logic (`ENTAILED`, `NOT ENTAILED`, `UNKNOWN`).
+
+- Knowledge base modeling using `std::set` for deduplicated fact storage.
+- Iterative forward-chaining inference until reaching a fixed point.
+- Open-world `ASK` query mechanism supporting logical negation checks.
+
+**Implementation:** [`src/knowledge_representation/smart_home_agent/`](src/knowledge_representation/smart_home_agent/)
+
+**Documentation:** [`Smart Home Agent README`](src/knowledge_representation/smart_home_agent/README.md)
+
 ## Project Structure
 
 ```text
 intelligent-systems-algorithms/
-│
 ├── src/
 │   ├── constraint_satisfaction/
 │   │   └── map_coloring/
 │   │       ├── backtracking.cpp
 │   │       └── README.md
 │   │
-│   └── game_playing_search/
-│       └── minimax_alpha_beta/
-│           ├── minimax_alpha_beta.cpp
+│   ├── game_playing_search/
+│   │   └── minimax_alpha_beta/
+│   │       ├── minimax_alpha_beta.cpp
+│   │       └── README.md
+│   │
+│   └── knowledge_representation/
+│       └── smart_home_agent/
+│           ├── forward_chaining.cpp
 │           └── README.md
 │
 ├── examples/
 │   ├── map_coloring/
 │   │   └── sample_input.txt
 │   │
-│   └── game_playing_search/
-│       └── minimax_alpha_beta/
+│   ├── game_playing_search/
+│   │   └── minimax_alpha_beta/
+│   │       ├── sample_input.txt
+│   │       └── sample_output.txt
+│   │
+│   └── knowledge_representation/
+│       └── smart_home_agent/
 │           ├── sample_input.txt
 │           └── sample_output.txt
-│
-├── reports/
-│   └── Game_playing_search_report.pdf
-│
-├── CMakeLists.txt
-├── .gitignore
-└── README.md
+
 ```
 
 ## Technologies
