@@ -7,3 +7,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_executable(map_coloring
     src/constraint_satisfaction/map_coloring/backtracking.cpp
 )
+
+add_executable(minimax_alpha_beta
+    src/game_playing_search/minimax_alpha_beta/minimax_alpha_beta.cpp
+)
+
+add_executable(smart_home_agent
+    src/knowledge_representation/smart_home_agent/forward_chaining.cpp
+)
