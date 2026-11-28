@@ -92,7 +92,13 @@ intelligent-systems-algorithms/
 │       └── smart_home_agent/
 │           ├── sample_input.txt
 │           └── sample_output.txt
-
+│
+├── reports/
+│   └── Game_playing_search_report.pdf
+│
+├── CMakeLists.txt
+├── .gitignore
+└── README.md
 ```
 
 ## Technologies
