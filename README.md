@@ -8,13 +8,28 @@ The implementations are organized by topic, making it easier to explore differen
 
 | Area | Problem | Algorithm / Technique | Status |
 |---|---|---|---|
+| Uninformed Search | 2D Grid Pathfinding | Breadth-First Search (BFS) | Implemented |
 | Constraint Satisfaction | Map Coloring | Recursive Backtracking | Implemented |
 | Game Playing Search | Adversarial Game Tree | Minimax, Alpha-Beta Pruning | Implemented |
 | Knowledge Representation | Smart Home Security Agent | Forward Chaining (Propositional Logic) | Implemented |
 
 ## Repository Contents
 
-### 1. Constraint Satisfaction Problems (CSP)
+### 1. Uninformed Search
+
+**Grid Pathfinding — Breadth-First Search (BFS)**
+
+An uninformed search implementation that explores a 2D grid level by level to find the shortest path from a start state to a goal state around obstacles.
+
+- FIFO frontier exploration using `std::queue`.
+- Visited-state tracking to prevent cycles and redundant expansions.
+- Backtracking via parent coordinate pointers to reconstruct and visualize the shortest path.
+
+**Implementation:** [`src/uninformed_search/bfs_pathfinding/`](src/uninformed_search/bfs_pathfinding/)
+
+**Documentation:** [`BFS Pathfinding README`](src/uninformed_search/bfs_pathfinding/README.md)
+
+### 2. Constraint Satisfaction Problems (CSP)
 
 **Map Coloring — Recursive Backtracking**
 
@@ -28,7 +43,7 @@ A constraint satisfaction problem in which neighboring regions must be assigned 
 
 **Documentation:** [`Map Coloring README`](src/constraint_satisfaction/map_coloring/README.md)
 
-### 2. Game Playing Search
+### 3. Game Playing Search
 
 **Minimax and Alpha-Beta Pruning**
 
@@ -43,9 +58,9 @@ Adversarial search algorithms used in two-player, zero-sum games. The implementa
 
 **Documentation:** [`Minimax and Alpha-Beta README`](src/game_playing_search/minimax_alpha_beta/README.md)
 
-**Practical Report:** [`Game Playing Search Report`](reports/game_playing_search_report.pdf)
+**Practical Report:** [`Game Playing Search Report`](reports/Game_playing_search_report.pdf)
 
-### 3. Knowledge Representation & Reasoning
+### 4. Knowledge Representation & Reasoning
 
 **Smart Home Security — Forward Chaining Agent**
 
@@ -64,6 +79,11 @@ A propositional logic agent that infers security states from sensor percepts and
 ```text
 intelligent-systems-algorithms/
 ├── src/
+│   ├── uninformed_search/
+│   │   └── bfs_pathfinding/
+│   │       ├── bfs.cpp
+│   │       └── README.md
+│   │
 │   ├── constraint_satisfaction/
 │   │   └── map_coloring/
 │   │       ├── backtracking.cpp
@@ -80,6 +100,11 @@ intelligent-systems-algorithms/
 │           └── README.md
 │
 ├── examples/
+│   ├── uninformed_search/
+│   │   └── bfs_pathfinding/
+│   │       ├── sample_input.txt
+│   │       └── sample_output.txt
+│   │
 │   ├── map_coloring/
 │   │   └── sample_input.txt
 │   │
@@ -132,7 +157,7 @@ This repository will continue to grow with implementations of additional Artific
 
 Potential additions include:
 
-- **Search Algorithms:** Breadth-First Search (BFS), Depth-First Search (DFS), and A* Search.
+- **Search Algorithms:** Depth-First Search (DFS), Uniform Cost Search (UCS), and A* Search.
 - **Constraint Satisfaction:** Minimum Remaining Values (MRV), Degree Heuristic, Least Constraining Value (LCV), and Forward Checking.
 - **Game Playing:** Additional adversarial search strategies and game tree optimizations.
 - **Performance Analysis:** Benchmarking and comparing different algorithmic approaches.
