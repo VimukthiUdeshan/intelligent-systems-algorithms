@@ -19,3 +19,7 @@ add_executable(minimax_alpha_beta
 add_executable(smart_home_agent
     src/knowledge_representation/smart_home_agent/forward_chaining.cpp
 )
+
+add_executable(astar_pathfinding 
+    src/informed_search/astar_pathfinding/astar.cpp
+)

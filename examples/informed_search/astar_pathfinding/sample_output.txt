@@ -1,0 +1,11 @@
+Path Found!
+Path Length: 12 steps
+Nodes Expanded: 18
+
+Grid with Optimal Path (*):
+S**#....
+.#*#.##.
+.#*****.
+.####.#*
+......#*
+....#..G
