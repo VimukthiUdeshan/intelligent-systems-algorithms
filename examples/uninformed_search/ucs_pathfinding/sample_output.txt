@@ -1,0 +1,10 @@
+Optimal Path Cost: 8
+Path Steps: 8
+Nodes Expanded: 18
+
+Grid Visualization (* = Optimal Path, # = Obstacle):
+S 5 5 5 1 
+* 5 # 5 1 
+* * * 5 1 
+5 5 * * * 
+5 5 5 5 G 
