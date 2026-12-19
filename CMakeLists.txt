@@ -23,3 +23,8 @@ add_executable(smart_home_agent
 add_executable(astar_pathfinding 
     src/informed_search/astar_pathfinding/astar.cpp
 )
+
+add_executable(ucs_pathfinding
+    src/uninformed_search/ucs_pathfinding/ucs.cpp
+)
+
