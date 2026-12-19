@@ -231,8 +231,6 @@ Compare your result with the matching `sample_output.txt`. See each algorithm's 
 
 This repository will continue to grow with implementations of additional Artificial Intelligence concepts and algorithms.
 
-Potential additions include:
-
 - **Search Algorithms:** Depth-First Search (DFS), Depth-Limited and Iterative Deepening Search, Greedy Best-First Search, and Bidirectional Search.
 - **Informed Search Extensions:** Alternative heuristics (Euclidean, Diagonal) and 8-directional movement for A*.
 - **Constraint Satisfaction:** Minimum Remaining Values (MRV), Degree Heuristic, Least Constraining Value (LCV), Forward Checking, and AC-3.
