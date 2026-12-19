@@ -9,6 +9,7 @@ The implementations are organized by topic, making it easier to explore differen
 | Area | Problem | Algorithm / Technique | Status |
 |---|---|---|---|
 | Uninformed Search | 2D Grid Pathfinding | Breadth-First Search (BFS) | Implemented |
+| Uninformed Search | Weighted 2D Grid Pathfinding | Uniform Cost Search (UCS) | Implemented |
 | Informed Search | 2D Grid Pathfinding | A* Search (Manhattan Heuristic) | Implemented |
 | Constraint Satisfaction | Map Coloring | Recursive Backtracking | Implemented |
 | Game Playing Search | Adversarial Game Tree | Minimax, Alpha-Beta Pruning | Implemented |
@@ -29,6 +30,18 @@ An uninformed search implementation that explores a 2D grid level by level to fi
 **Implementation:** [`src/uninformed_search/bfs_pathfinding/`](src/uninformed_search/bfs_pathfinding/)
 
 **Documentation:** [`BFS Pathfinding README`](src/uninformed_search/bfs_pathfinding/README.md)
+
+**Weighted Grid Pathfinding — Uniform Cost Search (UCS)**
+
+An uninformed cost-optimal search implementation that navigates a weighted 2D grid with varying terrain costs to find the minimum-cost path.
+
+- Min-heap frontier exploration ordered by cumulative path cost \(g(n)\) using `std::priority_queue`.
+- Handles variable positive terrain weights and impassable obstacles.
+- Tracks total path cost, step count, and expanded nodes.
+
+**Implementation:** [`src/uninformed_search/ucs_pathfinding/`](src/uninformed_search/ucs_pathfinding/)
+
+**Documentation:** [`UCS Pathfinding README`](src/uninformed_search/ucs_pathfinding/README.md)
 
 ### 2. Informed Search
 
@@ -95,8 +108,11 @@ A propositional logic agent that infers security states from sensor percepts and
 intelligent-systems-algorithms/
 ├── src/
 │   ├── uninformed_search/
-│   │   └── bfs_pathfinding/
-│   │       ├── bfs.cpp
+│   │   ├── bfs_pathfinding/
+│   │   │   ├── bfs.cpp
+│   │   │   └── README.md
+│   │   └── ucs_pathfinding/
+│   │       ├── ucs.cpp
 │   │       └── README.md
 │   │
 │   ├── informed_search/
@@ -121,7 +137,10 @@ intelligent-systems-algorithms/
 │
 ├── examples/
 │   ├── uninformed_search/
-│   │   └── bfs_pathfinding/
+│   │   ├── bfs_pathfinding/
+│   │   │   ├── sample_input.txt
+│   │   │   └── sample_output.txt
+│   │   └── ucs_pathfinding/
 │   │       ├── sample_input.txt
 │   │       └── sample_output.txt
 │   │
@@ -160,21 +179,53 @@ intelligent-systems-algorithms/
 
 ## Getting Started
 
-Clone the repository:
+### Prerequisites
+
+- A C++17-compatible compiler (GCC / G++ 7 or newer)
+- CMake 3.10 or newer (optional, for building everything at once)
+
+### Clone the repository
 
 ```bash
 git clone https://github.com/VimukthiUdeshan/intelligent-systems-algorithms.git
 cd intelligent-systems-algorithms
 ```
 
-Compile individual implementations using the instructions provided in their respective README files.
-
-Alternatively, build the project using CMake:
+### Option 1: Build everything with CMake
 
 ```bash
 cmake -S . -B build
 cmake --build build
 ```
+
+### Option 2: Compile a single implementation
+
+Each algorithm is a standalone `.cpp` file, so you can compile it directly:
+
+```bash
+g++ -std=c++17 -O2 src/uninformed_search/bfs_pathfinding/bfs.cpp -o bfs
+```
+
+The same pattern works for the other implementations:
+
+| Algorithm | Source file |
+|---|---|
+| BFS | `src/uninformed_search/bfs_pathfinding/bfs.cpp` |
+| UCS | `src/uninformed_search/ucs_pathfinding/ucs.cpp` |
+| A* | `src/informed_search/astar_pathfinding/astar.cpp` |
+| Map Coloring | `src/constraint_satisfaction/map_coloring/backtracking.cpp` |
+| Minimax / Alpha-Beta | `src/game_playing_search/minimax_alpha_beta/minimax_alpha_beta.cpp` |
+| Forward Chaining | `src/knowledge_representation/smart_home_agent/forward_chaining.cpp` |
+
+### Run with the sample data
+
+Sample inputs (and expected outputs, where available) are in the [`examples/`](examples/) folder:
+
+```bash
+./bfs < examples/uninformed_search/bfs_pathfinding/sample_input.txt
+```
+
+Compare your result with the matching `sample_output.txt`. See each algorithm's own README for its input format and details.
 
 ## Future Improvements
 
@@ -182,10 +233,13 @@ This repository will continue to grow with implementations of additional Artific
 
 Potential additions include:
 
-- **Search Algorithms:** Depth-First Search (DFS), Uniform Cost Search (UCS), and Greedy Best-First Search.
-- **Constraint Satisfaction:** Minimum Remaining Values (MRV), Degree Heuristic, Least Constraining Value (LCV), and Forward Checking.
-- **Game Playing:** Additional adversarial search strategies and game tree optimizations.
-- **Performance Analysis:** Benchmarking and comparing different algorithmic approaches (e.g., BFS vs. A* node expansion counts).
+- **Search Algorithms:** Depth-First Search (DFS), Depth-Limited and Iterative Deepening Search, Greedy Best-First Search, and Bidirectional Search.
+- **Informed Search Extensions:** Alternative heuristics (Euclidean, Diagonal) and 8-directional movement for A*.
+- **Constraint Satisfaction:** Minimum Remaining Values (MRV), Degree Heuristic, Least Constraining Value (LCV), Forward Checking, and AC-3.
+- **Game Playing:** Additional adversarial search strategies, move ordering, and a playable game (e.g., Tic-Tac-Toe) built on Minimax and Alpha-Beta.
+- **Knowledge Representation:** Backward chaining and resolution-based inference.
+- **Performance Analysis:** Benchmarking and comparing algorithmic approaches (e.g., BFS vs. UCS vs. A* node expansion counts).
+- **Project Tooling:** Unit tests and CI for automated builds.
 
 ## Motivation
 
